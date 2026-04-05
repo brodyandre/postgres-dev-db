@@ -1,21 +1,46 @@
-# PostgreSQL para desenvolvimento com Docker
+# PostgreSQL para Desenvolvimento com Docker
 
-Este repositório contém um comando único para subir um PostgreSQL para uso local de desenvolvimento.
+Este repositório disponibiliza uma forma simples, rápida e padronizada de subir um banco PostgreSQL local em container para uso durante o desenvolvimento.
 
-## Comando
+O objetivo é eliminar fricção de setup local e dar autonomia ao time sem instalação manual de banco no sistema operacional.
+
+## Requisitos
+
+- Docker instalado e em execução
+- Porta `5432` livre na máquina local
+
+## Comando oficial para subir o banco
 
 ```bash
 docker run --name curso_postgres_dev --rm -d -p 5432:5432 -e POSTGRES_DB=curso_docker -e POSTGRES_USER=docker_usr -e POSTGRES_PASSWORD=docker_pwd postgres:16
 ```
 
-## O que este comando cria
+## Configuração entregue pelo comando
 
-- Banco: `curso_docker`
+- Container: `curso_postgres_dev`
+- Imagem: `postgres:16`
+- Banco de dados: `curso_docker`
 - Usuário: `docker_usr`
 - Senha: `docker_pwd`
+- Porta local: `5432` (mapeada para a `5432` do container)
 
-## Parar o container
+## Como usar no dia a dia
+
+1. Suba o banco com o comando acima.
+2. Conecte sua aplicação usando:
+   - Host: `localhost`
+   - Port: `5432`
+   - Database: `curso_docker`
+   - User: `docker_usr`
+   - Password: `docker_pwd`
+3. Ao finalizar, pare o container:
 
 ```bash
 docker stop curso_postgres_dev
 ```
+
+## Observações importantes
+
+- Este setup é voltado para desenvolvimento pontual.
+- O uso de `--rm` remove automaticamente o container ao parar.
+- Não há persistência de dados garantida, conforme o objetivo deste desafio.
